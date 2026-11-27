@@ -46,3 +46,11 @@ AGENTS.md
 criterios.txt
 
 *.pyc
+
+# Backend secrets
+backend/.secrets.toml
+
+# Environment files
+.env
+.env.*
+!.env.example
