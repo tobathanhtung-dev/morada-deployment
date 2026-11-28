@@ -1,5 +1,7 @@
 """Seed do usuário administrador padrão (senha: admin)."""
 
+import os
+
 from sqlalchemy.orm import Session
 
 from backend.db import SessionLocal
@@ -8,8 +10,10 @@ from backend.models.user import Usuario
 ADMIN_EMAIL = "admin@morada.com"
 ADMIN_SENHA_HASH = "$2b$12$pNaGfI9GN3oIyXCQv7dIje6f9F7.TmW3/z6JPAGQtJ/1iE5DyJ6j2"
 
-
 def garantir_admin() -> None:
+    if os.getenv("ENABLE_DEFAULT_ADMIN", "true").lower() != "true":
+        return
+
     db: Session = SessionLocal()
     try:
         existente = db.query(Usuario).filter(Usuario.email == ADMIN_EMAIL).first()
