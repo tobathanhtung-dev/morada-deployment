@@ -4,6 +4,8 @@ Aplicação web full stack para **venda e aluguel de imóveis**, com interface e
 
 > **Stack:** React 19 + Vite + React Router (frontend) · FastAPI + SQLModel/SQLAlchemy 2.0 (backend) · PostgreSQL 16 (produção) / SQLite (testes) · Docker Compose.
 
+**Live application:** [Try the application here](https://morada-frontend-liart.vercel.app/)
+
 ---
 
 ## Sumário
